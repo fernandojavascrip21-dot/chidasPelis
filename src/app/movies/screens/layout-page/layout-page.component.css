@@ -1,0 +1,95 @@
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.menu-icon {
+  display: inline-flex;
+  width: 1.25rem;
+  justify-content: center;
+}
+
+.menu-label {
+  line-height: 1;
+}
+
+header {
+  background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(20, 20, 20, 0.95));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+main {
+  min-height: 100vh;
+  background-color: #0f0f0f;
+  scroll-behavior: smooth;
+}
+
+main section {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-icon {
+  display: inline-flex;
+  width: 1.25rem; /* ancho fijo para que NO se pegue */
+  justify-content: center;
+}
+
+.menu-label {
+  line-height: 1; /* opcional: evita que se “suba” el texto */
+}
+
+.section-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+}
+
+.section-icon:hover {
+  transform: translateY(-1px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Layout Structure */
+header {
+  background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(20, 20, 20, 0.95));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+main {
+  background-color: #0f0f0f;
+  scroll-behavior: smooth;
+}
+
+main section {
+  max-width: 100%;
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

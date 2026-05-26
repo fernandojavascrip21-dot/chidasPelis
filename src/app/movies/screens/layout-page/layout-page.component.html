@@ -1,0 +1,100 @@
+<!-- HEADER -->
+<header class="sticky top-0 z-50">
+  <div class="card">
+    <p-menubar [model]="itemsMenu">
+      <!-- START (logo) -->
+      <ng-template class="top-0" pTemplate="start">
+        <svg
+          width="33"
+          height="35"
+          viewBox="0 0 33 35"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- (tu svg completo aquí) -->
+        </svg>
+      </ng-template>
+
+      <!-- ITEM TEMPLATE -->
+      <ng-template pTemplate="item" let-item let-root="root">
+        <a
+          pRipple
+          class="p-menuitem-link menu-link"
+          [routerLink]="item.routerLink"
+          routerLinkActive="active-menu-item"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [ngClass]="{ 'p-disabled': item.disabled }"
+        >
+          <span *ngIf="item.icon" [class]="item.icon + ' menu-icon'"></span>
+          <span class="menu-label">{{ item.label }}</span>
+
+          <p-badge
+            *ngIf="item.badge"
+            [value]="item.badge"
+            [ngClass]="{ 'ml-auto': !root, 'ml-2': root }"
+          ></p-badge>
+
+          <span
+            *ngIf="item.shortcut"
+            class="ml-auto border-1 surface-border border-round surface-100 text-xs p-1"
+          >
+            {{ item.shortcut }}
+          </span>
+
+          <i
+            *ngIf="item.items"
+            [ngClass]="[
+              'pi',
+              root ? 'pi-angle-down ml-3' : 'pi-angle-right ml-auto',
+            ]"
+          ></i>
+        </a>
+      </ng-template>
+
+      <!-- END -->
+      <ng-template pTemplate="end">
+        <div class="flex align-items-center gap-2">
+          <input
+            type="text"
+            pInputText
+            placeholder="Search"
+            class="w-8rem sm:w-auto"
+          />
+          <p-avatar
+            image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+            shape="circle"
+          ></p-avatar>
+        </div>
+      </ng-template>
+    </p-menubar>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+  <section class="py-6 px-4 sm:px-6 md:px-8">
+    <h2 class="text-lg font-bold text-white mb-4">Movies Top 20</h2>
+    <app-card-movie></app-card-movie>
+  </section>
+
+  <section class="py-6 px-4 sm:px-6 md:px-8">
+    <h2 class="text-2xl font-bold text-white mb-4">Acción</h2>
+    <app-movie-card-actions></app-movie-card-actions>
+  </section>
+
+  <section class="py-6 px-4 sm:px-6 md:px-8">
+    <h2 class="text-2xl font-bold text-white mb-4">Romance</h2>
+    <app-movie-card-romance></app-movie-card-romance>
+  </section>
+
+  <section class="py-6 px-4 sm:px-6 md:px-8">
+    <h2 class="text-2xl font-bold text-white mb-4">Series</h2>
+  </section>
+
+  <section class="py-6 px-4 sm:px-6 md:px-8">
+    <h2 class="text-2xl font-bold text-white mb-4">Deportes</h2>
+    <p class="text-white/60">Contenido de deportes próximamente...</p>
+  </section>
+
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,15 @@
+<p-dialog
+  header="Detalle de película"
+  [visible]="visible()"
+  [modal]="true"
+  [style]="{ width: '70rem', height: '78rem' }"
+  [draggable]="false"
+  [resizable]="false"
+  [closable]="true"
+  (visibleChange)="visibleChange.emit(false)"
+  (onHide)="visibleChange.emit(false)"
+>
+  <div class="h-full overflow-y-auto">
+    <app-movie-card-detail #movieCardDetail></app-movie-card-detail>
+  </div>
+</p-dialog>
