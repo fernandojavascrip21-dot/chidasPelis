@@ -1,139 +1,125 @@
-<div *ngIf="isloading" class="flex justify-center items-center h-full">
+<div *ngIf="isloading" class="flex justify-center items-center w-full min-h-[50vh]">
   <p-progressSpinner></p-progressSpinner>
 </div>
-<p-card styleClass="movie-detail-card !border-0 !bg-transparent !shadow-none">
-      <ng-template pTemplate="content">
-        <div *ngIf="movieDetail" class="flex flex-col gap-6">
 
-          <!-- Banner -->
-          <div class="relative h-[260px] w-full overflow-hidden rounded-2xl">
-            <img
-              [src]="movieDetail.backdropPath | poster"
-              [alt]="movieDetail.title"
-              class="h-full w-full object-cover"
-            />
+<div *ngIf="movieDetail" class="flex flex-col gap-4 md:gap-6">
 
-            <div class="absolute inset-0 bg-black/50"></div>
+  <!-- Banner -->
+  <div class="relative h-[180px] sm:h-[220px] md:h-[300px] w-full overflow-hidden rounded-md">
+    <img
+      [src]="movieDetail.backdropPath | poster"
+      [alt]="movieDetail.title"
+      class="h-full w-full object-cover"
+    />
 
-            <div class="absolute bottom-0 left-0 w-full p-6">
-              <h2 class="text-3xl font-bold text-white">
-                {{ movieDetail.title }}
-              </h2>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
 
-              <div class="mt-2 flex flex-wrap items-center gap-3 text-sm text-white/80">
-                <span>Estreno: {{ movieDetail.releaseDate || 'No disponible' }}</span>
-                <span>•</span>
-                <span>Duración: {{ movieDetail.runtime || 0 }} min</span>
-                <span>•</span>
-                <span class="flex items-center gap-1">
-                  <i class="pi pi-star-fill text-yellow-400"></i>
-                  {{ movieDetail.voteAverage | number:'1.1-1' }}
-                </span>
-              </div>
-            </div>
-          </div>
+    <div class="absolute bottom-0 left-0 w-full p-4 md:p-6">
+      <h2 class="text-xl md:text-3xl font-bold text-white">
+        {{ movieDetail.title }}
+      </h2>
 
-          <!-- Contenido principal -->
-          <div class="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div class="mt-2 flex flex-wrap items-center gap-2 md:gap-3 text-xs md:text-sm text-white/70">
+        <span>{{ movieDetail.releaseDate || 'No disponible' }}</span>
+        <span>•</span>
+        <span>{{ movieDetail.runtime || 0 }} min</span>
+        <span>•</span>
+        <span class="flex items-center gap-1">
+          <i class="pi pi-star-fill text-yellow-400 text-xs"></i>
+          {{ movieDetail.voteAverage | number:'1.1-1' }}
+        </span>
+      </div>
+    </div>
+  </div>
 
-            <!-- Poster -->
-            <p-card styleClass="!overflow-hidden !rounded-2xl !border-0 !bg-[#151821] !shadow-lg">
-              <ng-template pTemplate="content">
-                <img
-                  [src]="movieDetail.posterPath | poster"
-                  [alt]="movieDetail.title"
-                  class="w-full rounded-xl object-cover"
-                />
-              </ng-template>
-            </p-card>
+  <!-- Contenido principal -->
+  <div class="grid gap-4 md:gap-6 grid-cols-1 md:grid-cols-[200px_1fr] lg:grid-cols-[280px_1fr]">
 
-            <!-- Información -->
-            <p-card styleClass="!rounded-2xl !border-0 !bg-[#151821] !shadow-md">
-              <ng-template pTemplate="content">
-                <div class="flex flex-col gap-5">
+    <!-- Poster -->
+    <div class="overflow-hidden rounded-md bg-netflix-card">
+      <img
+        [src]="movieDetail.posterPath | poster"
+        [alt]="movieDetail.title"
+        class="w-full object-cover"
+      />
+    </div>
 
-                  <!-- Botones -->
-                  <div class="flex flex-wrap gap-3">
-                    <p-button
-                      icon="pi pi-heart"
-                      label="Agregar a favoritos"
-                      severity="danger"
-                      styleClass="!rounded-xl"
-                      (onClick)="addToFavorites(movieDetail)"
-                    ></p-button>
+    <!-- Información -->
+    <div class="rounded-md bg-netflix-card p-4 md:p-6">
+      <div class="flex flex-col gap-4">
 
-                    <p-button
-                      icon="pi pi-play"
-                      label="Reproducir tráiler"
-                      severity="success"
-                      styleClass="!rounded-xl"
-                      (onClick)="playTrailer()"
-                    ></p-button>
-                  </div>
+        <!-- Botones -->
+        <div class="flex flex-wrap gap-3">
+          <p-button
+            icon="pi pi-heart"
+            label="Favoritos"
+            styleClass="!rounded-lg !bg-netflix-red !border-0 !text-white hover:!bg-netflix-red-hover !px-4 !py-2"
+            (onClick)="addToFavorites(movieDetail)"
+          ></p-button>
 
-                  <p-divider></p-divider>
-
-                  <!-- Géneros -->
-                  <div>
-                    <h3 class="mb-3 text-lg font-semibold text-white">Géneros</h3>
-
-                    <div class="flex flex-wrap gap-2">
-                      <p-chip
-                        *ngFor="let genre of movieDetail.genres"
-                        [label]="genre"
-                        styleClass="!bg-white/10 !text-white"
-                      ></p-chip>
-                    </div>
-                  </div>
-
-                  <p-divider></p-divider>
-
-                  <!-- Sinopsis -->
-                  <div>
-                    <h3 class="mb-2 text-lg font-semibold text-white">Sinopsis</h3>
-                    <p class="text-sm leading-7 text-white/80">
-                      {{ movieDetail.overview || 'Sin descripción disponible.' }}
-                    </p>
-                  </div>
-                </div>
-              </ng-template>
-            </p-card>
-          </div>
-
-          <!-- Reparto -->
-          <p-card styleClass="!rounded-2xl !border-0 !bg-[#151821] !shadow-md">
-            <ng-template pTemplate="content">
-              <h3 class="mb-4 text-xl font-semibold text-white">Reparto principal</h3>
-
-              <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <div
-                  *ngFor="let actor of movieDetail.cast"
-                  class="flex items-center gap-3 rounded-2xl bg-white/5 p-3"
-                >
-                  <p-avatar
-                    [image]="actor.profilePath | poster"
-                    shape="circle"
-                    size="xlarge"
-                  ></p-avatar>
-
-                  <div class="min-w-0">
-                    <div class="truncate text-sm font-semibold text-white">
-                      {{ actor.name }}
-                    </div>
-                    <div class="truncate text-xs text-white/60">
-                      {{ actor.character }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </ng-template>
-          </p-card>
-
+          <p-button
+            icon="pi pi-play"
+            label="Tráiler"
+            styleClass="!rounded-lg !bg-[#1DB954] !border-0 !text-black hover:!bg-[#1ed760] !px-4 !py-2"
+            (onClick)="playTrailer()"
+          ></p-button>
         </div>
-      </ng-template>
-    </p-card>
 
+        <div class="border-b border-white/10"></div>
 
+        <!-- Géneros -->
+        <div>
+          <h3 class="mb-2 text-xs font-semibold text-white/60 uppercase tracking-wider">GÉNEROS</h3>
+          <div class="flex flex-wrap gap-2">
+            <span
+              *ngFor="let genre of movieDetail.genres"
+              class="inline-block rounded-md bg-white/10 px-3 py-1 text-sm text-white/80"
+            >
+              {{ genre }}
+            </span>
+          </div>
+        </div>
 
+        <div class="border-b border-white/10"></div>
 
-    <app-movie-trailer-popup [(visible)]="visible">
+        <!-- Sinopsis -->
+        <div>
+          <h3 class="mb-2 text-xs font-semibold text-white/60 uppercase tracking-wider">SINOPSIS</h3>
+          <p class="text-sm leading-relaxed text-white/70">
+            {{ movieDetail.overview || 'Sin descripción disponible.' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reparto -->
+  <div class="rounded-md bg-netflix-card p-4 md:p-6">
+    <h3 class="mb-4 text-base md:text-lg font-semibold text-white">Reparto principal</h3>
+
+    <div class="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+      <div
+        *ngFor="let actor of movieDetail.cast"
+        class="flex items-center gap-3 rounded-md bg-white/5 p-2"
+      >
+        <p-avatar
+          [image]="actor.profilePath | poster"
+          shape="circle"
+          size="large"
+        ></p-avatar>
+
+        <div class="min-w-0">
+          <div class="truncate text-sm font-medium text-white">
+            {{ actor.name }}
+          </div>
+          <div class="truncate text-xs text-white/50">
+            {{ actor.character }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<app-movie-trailer-popup [(visible)]="visible">
