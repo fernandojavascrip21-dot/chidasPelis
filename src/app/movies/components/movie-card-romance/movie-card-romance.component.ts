@@ -26,7 +26,7 @@ export class MovieCardRomanceComponent {
   public loadMoviesWithGenres(): void {
     this._movieService.loadMoviesWithGenres().subscribe({
       next: (movies) => {
-        this.moviList = movies;
+        this.moviList = movies?.filter((m)=>m.genreNames?.includes('Romance')) || [];
       },
       error: (error) => {
         this._messageService.add({

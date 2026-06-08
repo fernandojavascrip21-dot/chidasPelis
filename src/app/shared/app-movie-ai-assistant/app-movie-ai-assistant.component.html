@@ -1,0 +1,60 @@
+<button
+  *ngIf="!visible"
+  class="chat-fab"
+  (click)="visible = true"
+>
+  <i class="pi pi-comment"></i>
+</button>
+
+<p-dialog
+  [(visible)]="visible"
+  [draggable]="true"
+  [resizable]="false"
+  [modal]="false"
+  [closable]="false"
+  [dismissableMask]="false"
+  [style]="{ width: '380px' }"
+  styleClass="chat-dialog"
+>
+  <ng-template pTemplate="header">
+    <div class="chat-header">
+      <div class="flex items-center gap-2">
+        <i class="pi pi-robot text-blue-400"></i>
+        <span class="font-semibold text-white">Asistente de películas IA</span>
+      </div>
+      <button
+        class="chat-close-btn"
+        (click)="visible = false"
+      >
+        <i class="pi pi-times"></i>
+      </button>
+    </div>
+  </ng-template>
+
+  <div class="chat-body">
+    <p-scrollPanel styleClass="h-full">
+      <div class="message bot-message">
+        Hola, soy tu asistente de películas. ¿Qué quieres ver hoy?
+      </div>
+    </p-scrollPanel>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <div class="chat-footer">
+      <input
+        pInputText
+        type="text"
+        placeholder="Escribe un mensaje..."
+        [(ngModel)]="message"
+        (keyup.enter)="sendMessage()"
+        class="chat-input"
+      />
+      <p-button
+        icon="pi pi-send"
+        [rounded]="true"
+        styleClass="!h-9 !w-9 !rounded-lg !border-0 !bg-[#1DB954] !p-0 !text-black hover:!bg-[#1ed760]"
+        (click)="sendMessage()"
+      ></p-button>
+    </div>
+  </ng-template>
+</p-dialog>

@@ -24,9 +24,10 @@ export class MovieCardActionsComponent {
   }
 
   public loadMoviesWithGenres(): void {
+    this._movieService.numberResults.set(40);
     this._movieService.loadMoviesWithGenres().subscribe({
       next: (movies) => {
-        this.moviList = movies;
+        this.moviList = movies?.filter((m)=>m.genreNames?.includes('Action')) || [];
       },
       error: (error) => {
         this._messageService.add({

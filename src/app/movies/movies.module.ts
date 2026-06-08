@@ -23,6 +23,7 @@ import { MovieCardRomanceComponent } from './components/movie-card-romance/movie
 
 
 
+
 @NgModule({
   declarations:[
     LayoutPageComponent,

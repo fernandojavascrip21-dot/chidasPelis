@@ -5,6 +5,7 @@ import { NgPrimeModule } from '../ngPrimeComponents/ng-prime.module';
 
 
 
+
 @NgModule({
   declarations: [AppMovieCarauselImgComponent],
   imports: [

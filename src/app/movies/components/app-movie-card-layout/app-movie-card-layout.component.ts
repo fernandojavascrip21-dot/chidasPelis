@@ -34,9 +34,7 @@ export class AppMovieCardLayoutComponent implements OnInit {
   private readonly _movieService = inject(MovieService);
 
   ngOnInit(): void {
-    if (this.movies().length === 0) {
-      console.warn('No movies provided to app-movie-card-layout');
-    }
+    if (this.movies().length === 0) return;
 
     // Effect para manejar cambios en enableAutoplay
     effect(() => {
