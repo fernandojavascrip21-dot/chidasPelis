@@ -1,23 +1,24 @@
 <p-dialog
-  header="TRAILER"
   [visible]="visible()"
+  [title]="' Trailer'"
   [modal]="true"
-  [style]="{ width: '55rem', height: '35rem' }"
-  (onHide)="close()"
-  (visibleChange)="close()"
+  [style]="{ width: '90vw', maxWidth: '800px', height: 'auto', maxHeight: '85vh' }"
+  [breakpoints]="{ '768px': { width: '100vw' } }"
   [draggable]="false"
   [resizable]="false"
-  [closable]="true"
+  [dismissableMask]="true"
   (onHide)="close()"
+  (visibleChange)="close()"
 >
-<div *ngIf="isLoading" class="flex justify-center items-center h-full">
-  <p-progressSpinner></p-progressSpinner>
-</div>
+  <div *ngIf="isLoading" class="flex justify-center items-center" style="min-height: 300px;">
+    <p-progressSpinner></p-progressSpinner>
+  </div>
+
   <ng-container *ngIf="videoUrl; else noVideo">
     <div class="w-full">
       <div class="relative" style="padding-top: 56.25%">
         <iframe
-          class="absolute top-0 left-0 w-full h-full border-round-xl"
+          class="absolute top-0 left-0 w-full h-full rounded-md"
           [src]="videoUrl"
           frameborder="0"
           allowfullscreen>
@@ -27,8 +28,8 @@
   </ng-container>
 
   <ng-template #noVideo>
-    <div class="flex justify-content-center align-items-center h-full">
-      <span>No hay trailer disponible</span>
+    <div class="flex justify-center items-center" style="min-height: 200px;">
+      <span class="text-white/50">No hay trailer disponible</span>
     </div>
   </ng-template>
 </p-dialog>

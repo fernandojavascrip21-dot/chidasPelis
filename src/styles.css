@@ -79,3 +79,36 @@ body {
   background: #555;
 }
 
+/* ───── Dialog Netflix overrides ───── */
+.p-dialog {
+  background: #0f0f0f !important;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.p-dialog-header {
+  background: #0f0f0f !important;
+  color: #fff;
+  padding: 0.5rem 0.5rem 0 0 !important;
+  border: none !important;
+  justify-content: flex-end !important;
+}
+
+.p-dialog-header-icon {
+  color: #fff !important;
+  width: 2rem !important;
+  height: 2rem !important;
+}
+
+.p-dialog-header-icon:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 9999px !important;
+}
+
+.p-dialog-content {
+  padding: 0 !important;
+  overflow-y: auto;
+  background: #0f0f0f;
+  color: #fff;
+}
+
